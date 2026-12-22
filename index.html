@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Utilitário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-container">
+            <div class="header-left">
+                <img src="logo.jpeg" alt="Logo UniAlfa" class="logo-img">
+                <h1 class="logo">Dashboard<span>Pro</span></h1>
+            </div>
+            <button id="btnTema" class="btn-outline" type="button">🌙 Modo Escuro</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="visao-geral" type="button">Visão Geral</button>
+            <button class="tab-btn" data-tab="buscar-cep" type="button">Buscar CEP</button>
+            <button class="tab-btn" data-tab="validar-cpf" type="button">Validar CPF</button>
+        </nav>
+
+        <section id="visao-geral" class="tab-content active">
+            <div class="grid-cards">
+                <article class="card">
+                    <span class="card-label">Horário Local</span>
+                    <div id="relogio" class="card-value">--:--:--</div>
+                    <div id="data-atual" class="card-sub">--</div>
+                </article>
+                <article class="card">
+                    <span class="card-label">Clima</span>
+                    <div id="clima" class="card-value">26°C</div>
+                    <div class="card-sub">Céu limpo</div>
+                </article>
+            </div>
+        </section>
+
+        <section id="buscar-cep" class="tab-content">
+            <article class="card">
+                <h2>Consulta de CEP</h2>
+                <p class="card-desc">Digite um CEP válido para obter o endereço via ViaCEP.</p>
+                <form id="formCep" class="form-inline">
+                    <input type="text" id="inputCep" placeholder="00000-000" maxlength="9" inputmode="numeric" required>
+                    <button type="submit" class="btn-primary">Buscar</button>
+                </form>
+                <div id="resultadoCep" class="result-box hidden"></div>
+            </article>
+        </section>
+
+        <section id="validar-cpf" class="tab-content">
+            <article class="card">
+                <h2>Validador de CPF</h2>
+                <p class="card-desc">Verificação matemática dos dígitos verificadores do CPF.</p>
+                <form id="formCpf" class="form-inline">
+                    <input type="text" id="inputCpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" required>
+                    <button type="submit" class="btn-primary">Validar</button>
+                </form>
+                <div id="resultadoCpf" class="result-box hidden"></div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer-info">
+        <p>Trabalho acadêmico apresentado pelo aluno Matheus Mendes Arraes</p>
+        <p>Curso: Oficina da Programação - 1º Período de Engenharia de Software</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
